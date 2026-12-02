@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>単価計算機 | 補充メモ</title>
+<meta name="description" content="日用品の容量・価格・送料から、1回あたり・1mあたり・100gあたりの単価を計算する道具です。">
+<style>
+  :root{--ink:#1d2b33;--muted:#5b6d76;--accent:#2b7fb8;--accent-soft:#e8f3fa;--line:#d9e4ea;--card:#f7fafc;}
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink);line-height:1.75;}
+  header{border-bottom:3px solid var(--accent);padding:20px 16px 14px;max-width:860px;margin:0 auto;}
+  header .site-name{font-size:24px;font-weight:800;margin:0;}
+  header .site-name a{color:var(--ink);text-decoration:none;}
+  nav{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;}
+  nav a{color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:14px;}
+  main{max-width:860px;margin:0 auto;padding:8px 16px 48px;}
+  h1{font-size:22px;}
+  h2{font-size:19px;border-left:5px solid var(--accent);padding-left:10px;margin:30px 0 10px;}
+  .tool{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;}
+  label{display:block;font-size:14px;margin:10px 0 2px;}
+  input,select{width:100%;padding:10px;font-size:16px;border:1px solid var(--line);border-radius:8px;background:#fff;}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  button{margin-top:16px;width:100%;padding:12px;font-size:16px;font-weight:700;color:#fff;background:var(--accent);border:none;border-radius:8px;cursor:pointer;}
+  .result{margin-top:16px;background:var(--accent-soft);border-radius:10px;padding:14px 16px;font-size:16px;display:none;}
+  .result strong{font-size:20px;}
+  .note{font-size:13px;color:var(--muted);}
+  footer{border-top:1px solid var(--line);padding:20px 16px;color:var(--muted);font-size:13px;max-width:860px;margin:0 auto;}
+</style>
+</head>
+<body>
+<header><p class="site-name"><a href="index.html">補充メモ</a></p></header>
+<nav>
+  <a href="index.html">トップ</a><a href="tools.html">単価計算機</a><a href="sale.html">買い回り計画</a>
+  <a href="kitchen.html">キッチン・水まわり</a><a href="laundry.html">洗濯・掃除</a><a href="bath.html">バス・衛生</a><a href="food.html">飲み物・食品ストック</a><a href="about.html">このサイトについて</a>
+</nav>
+<main>
+  <h1>単価計算機</h1>
+  <p>「大容量のほうが得」とは限りません。送料まで入れて、単位あたりの単価で比べるための道具です。</p>
+
+  <h2>単位あたり単価</h2>
+  <div class="tool">
+    <div class="row">
+      <div><label for="price">価格（円）</label><input id="price" type="number" min="0" inputmode="numeric" placeholder="例: 1280"></div>
+      <div><label for="shipping">送料（円）</label><input id="shipping" type="number" min="0" inputmode="numeric" value="0"></div>
+    </div>
+    <div class="row">
+      <div><label for="amount">内容量</label><input id="amount" type="number" min="0" step="any" inputmode="decimal" placeholder="例: 2500"></div>
+      <div><label for="unit">単位</label>
+        <select id="unit">
+          <option value="g">g（洗剤など）</option>
+          <option value="ml">mL（液体）</option>
+          <option value="m">m（トイレットペーパー等）</option>
+          <option value="sheet">枚</option>
+          <option value="piece">個</option>
+        </select></div>
+    </div>
+    <button id="calc1" type="button">単価を計算する</button>
+    <div class="result" id="result1"></div>
+  </div>
+
+  <h2>1回あたりコスト（洗剤など）</h2>
+  <div class="tool">
+    <div class="row">
+      <div><label for="price2">詰め替え価格（円）</label><input id="price2" type="number" min="0" inputmode="numeric" placeholder="例: 980"></div>
+      <div><label for="shipping2">送料（円）</label><input id="shipping2" type="number" min="0" inputmode="numeric" value="0"></div>
+    </div>
+    <div class="row">
+      <div><label for="amount2">内容量（g または mL）</label><input id="amount2" type="number" min="0" step="any" inputmode="decimal" placeholder="例: 2500"></div>
+      <div><label for="perUse">1回の使用量（同じ単位）</label><input id="perUse" type="number" min="0" step="any" inputmode="decimal" placeholder="例: 25"></div>
+    </div>
+    <button id="calc2" type="button">1回あたりを計算する</button>
+    <div class="result" id="result2"></div>
+    <p class="note">1回の使用量は、商品パッケージやメーカー公表値が目安です。ここでの計算結果は目安であり、実際の使用量で変わります。</p>
+  </div>
+</main>
+<footer><p>補充メモ — <a href="about.html">運営者情報と広告について</a></p></footer>
+<script>
+function yen(n){return n.toLocaleString("ja-JP",{maximumFractionDigits:2});}
+document.getElementById("calc1").addEventListener("click",function(){
+  var p=parseFloat(document.getElementById("price").value)||0;
+  var s=parseFloat(document.getElementById("shipping").value)||0;
+  var a=parseFloat(document.getElementById("amount").value)||0;
+  var u=document.getElementById("unit").value;
+  var box=document.getElementById("result1");
+  if(p<=0||a<=0){box.style.display="block";box.textContent="価格と内容量を入れてください。";return;}
+  var total=p+s, per=total/a;
+  var msg="合計 "+yen(total)+"円 ÷ "+a+u+" = 1"+u+"あたり <strong>"+yen(per)+"円</strong>";
+  if(u==="g"||u==="ml"){msg+=" ／ 100"+u+"あたり <strong>"+yen(per*100)+"円</strong>";}
+  box.style.display="block";box.innerHTML=msg;
+});
+document.getElementById("calc2").addEventListener("click",function(){
+  var p=parseFloat(document.getElementById("price2").value)||0;
+  var s=parseFloat(document.getElementById("shipping2").value)||0;
+  var a=parseFloat(document.getElementById("amount2").value)||0;
+  var per=parseFloat(document.getElementById("perUse").value)||0;
+  var box=document.getElementById("result2");
+  if(p<=0||a<=0||per<=0){box.style.display="block";box.textContent="価格・内容量・1回の使用量を入れてください。";return;}
+  var total=p+s, uses=a/per, cost=total/uses;
+  box.style.display="block";
+  box.innerHTML="約 <strong>"+Math.floor(uses)+"回</strong> 使えます。1回あたり <strong>"+yen(cost)+"円</strong> です。";
+});
+</script>
+</body>
+</html>
