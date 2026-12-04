@@ -3,99 +3,89 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>補充メモ | 日用品の単価と買い回りの道具箱</title>
-<meta name="description" content="日用品・消耗品の単価計算、買い回り計画、セール時の補充データをまとめる道具箱サイト。掲載内容は調査とデータに基づきます。">
+<title>補充メモ | 日用品の値段と単価の記録</title>
+<meta name="description" content="日用品の価格と単価を調べた記録を置くサイト。単価計算機と買い回りの計画もあります。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#1d2b33; --muted:#5b6d76; --accent:#2b7fb8; --accent-soft:#e8f3fa;
-    --line:#d9e4ea; --bg:#ffffff; --card:#f7fafc;
+    --bg:#faf8f2; --ink:#2c2721; --muted:#7a7264; --main:#3e5f4c; --accent:#b0532a;
+    --hair:#e3ddd0;
   }
   *{box-sizing:border-box;}
-  body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;}
-  header{border-bottom:3px solid var(--accent);padding:20px 16px 14px;max-width:860px;margin:0 auto;}
-  header .site-name{font-size:28px;font-weight:800;letter-spacing:.04em;margin:0;}
-  header .tagline{color:var(--muted);margin:2px 0 0;font-size:14px;}
-  nav{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;}
-  nav a{color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:14px;background:#fff;}
-  nav a:hover{background:var(--accent-soft);}
-  main{max-width:860px;margin:0 auto;padding:8px 16px 48px;}
-  h2{font-size:20px;border-left:5px solid var(--accent);padding-left:10px;margin:32px 0 12px;}
-  p{margin:8px 0;}
-  .pr-box{background:var(--accent-soft);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:14px;}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;}
-  .card h3{margin:0 0 6px;font-size:16px;}
-  .card p{font-size:14px;color:var(--muted);margin:0;}
-  .card a{color:var(--accent);font-weight:700;text-decoration:none;}
-  footer{border-top:1px solid var(--line);padding:20px 16px;color:var(--muted);font-size:13px;max-width:860px;margin:0 auto;}
-  footer a{color:var(--accent);}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+    font-size:16px;line-height:1.9;}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px;}
+  header{padding:36px 0 6px;}
+  .wordmark{font-family:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+    font-size:30px;font-weight:700;letter-spacing:.08em;margin:0;}
+  .wordmark a{color:var(--ink);text-decoration:none;}
+  .tagline{color:var(--muted);font-size:13px;margin:4px 0 0;}
+  nav{padding:14px 0 4px;border-bottom:1px solid var(--hair);display:flex;flex-wrap:wrap;gap:6px 18px;}
+  nav a{color:var(--main);text-decoration:none;font-size:14px;}
+  main{padding:10px 0 56px;}
+  h1{font-family:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+    font-size:24px;font-weight:700;margin:26px 0 10px;letter-spacing:.03em;}
+  h2{font-family:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+    font-size:19px;font-weight:700;margin:34px 0 8px;}
+  p{margin:10px 0;}
+  a{color:var(--main);}
+  .ad-note{font-size:13px;color:var(--muted);margin:14px 0 0;}
+  .sale-mark{color:var(--accent);font-weight:700;}
+  article{padding:22px 0 20px;border-bottom:1px solid var(--hair);}
+  article h2{margin:0 0 6px;}
+  .specs{margin:12px 0 4px;font-size:15px;}
+  .specs div{display:flex;gap:14px;padding:3px 0;}
+  .specs dt{color:var(--muted);flex:0 0 3.5em;}
+  .specs dd{margin:0;}
+  .yen{font-weight:700;}
+  .see{font-size:15px;}
+  .checked{font-size:12px;color:var(--muted);}
+  ul.plain{list-style:none;padding:0;margin:10px 0;}
+  ul.plain li{padding:9px 0;border-bottom:1px solid var(--hair);}
+  ul.plain li:last-child{border-bottom:none;}
+  .cat-desc{color:var(--muted);font-size:14px;}
+  footer{border-top:1px solid var(--hair);padding:18px 0 30px;color:var(--muted);font-size:13px;}
+  .toolbox{background:#fff;border:1px solid var(--hair);border-radius:6px;padding:18px;margin:14px 0;}
+  label{display:block;font-size:14px;margin:10px 0 2px;}
+  input,select{width:100%;padding:10px;font-size:16px;border:1px solid var(--hair);border-radius:6px;background:#fff;color:var(--ink);}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  button{margin-top:16px;width:100%;padding:12px;font-size:16px;font-weight:700;color:#fff;background:var(--main);border:none;border-radius:6px;cursor:pointer;}
+  .result{margin-top:14px;background:#f1eee3;border-radius:6px;padding:12px 14px;display:none;}
+  .note{font-size:13px;color:var(--muted);}
 </style>
 </head>
 <body>
+<div class="wrap">
 <header>
-  <p class="site-name">補充メモ</p>
-  <p class="tagline">日用品の単価と買い回りの道具箱。切らす前の補充を、データで考える。</p>
+  <p class="wordmark"><a href="index.html">補充メモ</a></p>
+  <p class="tagline">日用品の値段を調べた、小さな記録の場所です。</p>
 </header>
 <nav>
-  <a href="index.html">トップ</a>
-  <a href="tools.html">単価計算機</a>
-  <a href="sale.html">買い回り計画</a>
-  <a href="kitchen.html">キッチン・水まわり</a>
-  <a href="laundry.html">洗濯・掃除</a>
-  <a href="bath.html">バス・衛生</a>
-  <a href="food.html">飲み物・食品ストック</a>
-  <a href="about.html">このサイトについて</a>
+  <a href="index.html">トップ</a><a href="tools.html">単価計算機</a><a href="sale.html">買い回りの計画</a>
+  <a href="kitchen.html">キッチン・水まわり</a><a href="laundry.html">洗濯・掃除</a><a href="bath.html">バス・衛生</a><a href="food.html">飲み物・食品</a><a href="about.html">このサイトについて</a>
 </nav>
 <main>
-  <div class="pr-box">
-    このサイトは広告（アフィリエイト）を含みます。掲載する価格・単価は確認日時点の調査データで、体験談ではありません。詳しくは「<a href="about.html">このサイトについて</a>」をご覧ください。
-  </div>
 
-  <h2>開催中：楽天スーパーSALE（12月11日01:59まで）</h2>
-  <div class="grid">
-    <div class="card">
-      <h3><a href="sale.html">今回の補充候補と買い回り計画</a></h3>
-      <p>水・洗剤・トイレットペーパーなど8候補の価格と単価を、確認日つきでカテゴリページに載せています。</p>
-    </div>
-  </div>
+<p>日用品は、切れてから慌てて買うと、たいてい少し損をします。このサイトには、楽天市場で売られている日用品の値段を調べた記録を置いています。容量から単価を計算してあるので、「大きいほうが得」と思い込む前に、一度比べられます。</p>
+<p>書いてあるのは値段と単価の話だけです。使った感想を書くサイトではないので、そのつもりで読んでください。</p>
 
-  <h2>道具</h2>
-  <div class="grid">
-    <div class="card">
-      <h3><a href="tools.html">単価計算機</a></h3>
-      <p>容量・価格・送料を入れると、1回あたり／1mあたり／100gあたりの単価を計算します。大容量が本当に得かを数字で比べられます。</p>
-    </div>
-    <div class="card">
-      <h3><a href="sale.html">買い回り計画</a></h3>
-      <p>楽天の買い回り（1ショップ税込1,000円以上でポイント倍率アップ）に合わせて、日用品をどの店でいくつ買うかを組むための計画ページです。</p>
-    </div>
-  </div>
+<h2><span class="sale-mark">開催中</span>：楽天スーパーSALE（12月11日01:59まで）</h2>
+<p>今回のセールに合わせて、水・洗剤・トイレットペーパーなど12点の値段を調べました。買い回りの組み立て方は<a href="sale.html">買い回りの計画</a>に、値段の内訳は各カテゴリのページに置いてあります。</p>
 
-  <h2>カテゴリ別の補充データ</h2>
-  <div class="grid">
-    <div class="card">
-      <h3><a href="kitchen.html">キッチン・水まわり</a></h3>
-      <p>食器用洗剤、ゴミ袋、キッチンペーパー、水のケースなど。</p>
-    </div>
-    <div class="card">
-      <h3><a href="laundry.html">洗濯・掃除</a></h3>
-      <p>洗濯洗剤の詰め替え、柔軟剤、掃除シートなど。</p>
-    </div>
-    <div class="card">
-      <h3><a href="bath.html">バス・衛生</a></h3>
-      <p>シャンプー／ボディソープ詰め替え、トイレットペーパー、ティッシュなど。</p>
-    </div>
-    <div class="card">
-      <h3><a href="food.html">飲み物・食品ストック</a></h3>
-      <p>コーヒー、お茶、米などのストック食品。</p>
-    </div>
-  </div>
+<h2>道具</h2>
+<p><a href="tools.html">単価計算機</a> — 値段と容量と送料を入れると、1回あたり・1mあたり・100gあたりの単価が出ます。お店で大きいパックを見たときに、その場で比べるのに使えます。</p>
 
-  <h2>このサイトの考え方</h2>
-  <p>日用品は「安いものを探す」より「切らさず、無駄なく補充する」ほうが家計に効きます。このサイトでは、メーカー公表の1回使用量などから逆算した目安と、確認日つきの価格データで、補充の判断材料を置きます。</p>
+<h2>カテゴリ</h2>
+<ul class="plain">
+  <li><a href="kitchen.html">キッチン・水まわり</a><br><span class="cat-desc">水、食器用洗剤、ゴミ袋、キッチンペーパー</span></li>
+  <li><a href="laundry.html">洗濯・掃除</a><br><span class="cat-desc">洗濯洗剤と柔軟剤の詰め替え、掃除シート</span></li>
+  <li><a href="bath.html">バス・衛生</a><br><span class="cat-desc">シャンプーの詰め替え、トイレットペーパー、ティッシュ</span></li>
+  <li><a href="food.html">飲み物・食品ストック</a><br><span class="cat-desc">コーヒーとお茶</span></li>
+</ul>
+
 </main>
-<footer>
-  <p>補充メモ — 運営者: クラマ ／ <a href="about.html">運営者情報と広告について</a></p>
-</footer>
+<footer>補充メモ — <a href="about.html">このサイトについて・広告について</a></footer>
+</div>
 </body>
 </html>

@@ -4,41 +4,85 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>このサイトについて | 補充メモ</title>
+<meta name="description" content="補充メモの運営者と、広告についての説明です。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&display=swap" rel="stylesheet">
 <style>
-  :root{--ink:#1d2b33;--muted:#5b6d76;--accent:#2b7fb8;--line:#d9e4ea;}
+  :root{
+    --bg:#faf8f2; --ink:#2c2721; --muted:#7a7264; --main:#3e5f4c; --accent:#b0532a;
+    --hair:#e3ddd0;
+  }
   *{box-sizing:border-box;}
-  body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink);line-height:1.8;}
-  header{border-bottom:3px solid var(--accent);padding:20px 16px 14px;max-width:860px;margin:0 auto;}
-  header .site-name{font-size:24px;font-weight:800;margin:0;}
-  header .site-name a{color:var(--ink);text-decoration:none;}
-  nav{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;}
-  nav a{color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:14px;}
-  main{max-width:860px;margin:0 auto;padding:8px 16px 48px;}
-  h1{font-size:22px;}
-  h2{font-size:18px;border-left:5px solid var(--accent);padding-left:10px;margin:28px 0 8px;}
-  footer{border-top:1px solid var(--line);padding:20px 16px;color:var(--muted);font-size:13px;max-width:860px;margin:0 auto;}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+    font-size:16px;line-height:1.9;}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px;}
+  header{padding:36px 0 6px;}
+  .wordmark{font-family:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+    font-size:30px;font-weight:700;letter-spacing:.08em;margin:0;}
+  .wordmark a{color:var(--ink);text-decoration:none;}
+  .tagline{color:var(--muted);font-size:13px;margin:4px 0 0;}
+  nav{padding:14px 0 4px;border-bottom:1px solid var(--hair);display:flex;flex-wrap:wrap;gap:6px 18px;}
+  nav a{color:var(--main);text-decoration:none;font-size:14px;}
+  main{padding:10px 0 56px;}
+  h1{font-family:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+    font-size:24px;font-weight:700;margin:26px 0 10px;letter-spacing:.03em;}
+  h2{font-family:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+    font-size:19px;font-weight:700;margin:34px 0 8px;}
+  p{margin:10px 0;}
+  a{color:var(--main);}
+  .ad-note{font-size:13px;color:var(--muted);margin:14px 0 0;}
+  .sale-mark{color:var(--accent);font-weight:700;}
+  article{padding:22px 0 20px;border-bottom:1px solid var(--hair);}
+  article h2{margin:0 0 6px;}
+  .specs{margin:12px 0 4px;font-size:15px;}
+  .specs div{display:flex;gap:14px;padding:3px 0;}
+  .specs dt{color:var(--muted);flex:0 0 3.5em;}
+  .specs dd{margin:0;}
+  .yen{font-weight:700;}
+  .see{font-size:15px;}
+  .checked{font-size:12px;color:var(--muted);}
+  ul.plain{list-style:none;padding:0;margin:10px 0;}
+  ul.plain li{padding:9px 0;border-bottom:1px solid var(--hair);}
+  ul.plain li:last-child{border-bottom:none;}
+  .cat-desc{color:var(--muted);font-size:14px;}
+  footer{border-top:1px solid var(--hair);padding:18px 0 30px;color:var(--muted);font-size:13px;}
+  .toolbox{background:#fff;border:1px solid var(--hair);border-radius:6px;padding:18px;margin:14px 0;}
+  label{display:block;font-size:14px;margin:10px 0 2px;}
+  input,select{width:100%;padding:10px;font-size:16px;border:1px solid var(--hair);border-radius:6px;background:#fff;color:var(--ink);}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  button{margin-top:16px;width:100%;padding:12px;font-size:16px;font-weight:700;color:#fff;background:var(--main);border:none;border-radius:6px;cursor:pointer;}
+  .result{margin-top:14px;background:#f1eee3;border-radius:6px;padding:12px 14px;display:none;}
+  .note{font-size:13px;color:var(--muted);}
 </style>
 </head>
 <body>
-<header><p class="site-name"><a href="index.html">補充メモ</a></p></header>
+<div class="wrap">
+<header>
+  <p class="wordmark"><a href="index.html">補充メモ</a></p>
+  <p class="tagline">日用品の値段を調べた、小さな記録の場所です。</p>
+</header>
 <nav>
-  <a href="index.html">トップ</a><a href="tools.html">単価計算機</a><a href="sale.html">買い回り計画</a>
-  <a href="kitchen.html">キッチン・水まわり</a><a href="laundry.html">洗濯・掃除</a><a href="bath.html">バス・衛生</a><a href="food.html">飲み物・食品ストック</a><a href="about.html">このサイトについて</a>
+  <a href="index.html">トップ</a><a href="tools.html">単価計算機</a><a href="sale.html">買い回りの計画</a>
+  <a href="kitchen.html">キッチン・水まわり</a><a href="laundry.html">洗濯・掃除</a><a href="bath.html">バス・衛生</a><a href="food.html">飲み物・食品</a><a href="about.html">このサイトについて</a>
 </nav>
 <main>
-  <h1>このサイトについて</h1>
 
-  <h2>運営者</h2>
-  <p>運営者: クラマ。日用品・消耗品の補充に関するデータと道具をまとめる個人サイトです。</p>
+<h1>このサイトについて</h1>
 
-  <h2>掲載内容について</h2>
-  <p>このサイトの内容は、商品の公式情報や販売ページの価格などを調べた「調査データ」と、メーカー公表値などからの「計算による目安」です。運営者個人の使用体験を書くサイトではありません。価格には確認日を付け、古い価格を現在の価格として断定しないようにしています。</p>
+<h2>補充メモとは</h2>
+<p>日用品の値段と単価を調べた記録をまとめた、個人のサイトです。商品のページで価格を確認して、容量から単価を計算し、いつ確認したかと一緒に載せています。</p>
+<p>使った感想を書くサイトではありません。載せているのは、調べた値段と、そこから計算した数字だけです。</p>
 
-  <h2>広告について</h2>
-  <p>このサイトは、楽天アフィリエイト・プログラムの参加者です。リンク先で商品が購入された場合、運営者に報酬が発生することがあります。</p>
-  <p>Amazonのアソシエイトとして、クラマは適格販売により収入を得ています。（Amazonアソシエイト申請後に有効化します）</p>
-  <p>広告であることが分かるよう、各ページにその旨を表示しています。</p>
+<h2>広告について</h2>
+<p>このサイトのリンクの一部は広告（アフィリエイト）です。リンク先で買い物をすると、運営者に紹介料が入ることがあります。</p>
+<p>楽天アフィリエイト・プログラムに参加しています。</p>
+<p>Amazonのアソシエイトとして、クラマは適格販売により収入を得ています。（この一文は、Amazonアソシエイトの申請が済んでから有効になります）</p>
+
+<h2>運営者</h2>
+<p>クラマ</p>
+
 </main>
-<footer><p>補充メモ</p></footer>
+<footer>補充メモ — <a href="about.html">このサイトについて・広告について</a></footer>
+</div>
 </body>
 </html>
