@@ -53,18 +53,39 @@
   button{margin-top:16px;width:100%;padding:12px;font-size:16px;font-weight:700;color:#fff;background:var(--main);border:none;border-radius:6px;cursor:pointer;}
   .result{margin-top:14px;background:#f1eee3;border-radius:6px;padding:12px 14px;display:none;}
   .note{font-size:13px;color:var(--muted);}
+
+  .topbar{position:sticky;top:0;background:var(--bg);z-index:20;}
+  .topbar header{padding:14px 0 2px;}
+  .rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;scrollbar-width:none;}
+  .rail::-webkit-scrollbar{display:none;}
+  .rail a{flex:0 0 76%;scroll-snap-align:start;text-decoration:none;color:var(--ink);}
+  .rail img{width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--hair);}
+  .rail .cap{display:block;margin-top:6px;font-weight:700;font-size:16px;}
+  .rail .sub{display:block;color:var(--muted);font-size:13px;}
+  .catimg{width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--hair);margin:16px 0 6px;}
+  @media (min-width:760px){
+    .wrap{max-width:880px;}
+    body{font-size:17px;}
+    .rail a{flex-basis:44%;}
+    .specs div{gap:20px;}
+  }
+  @media (max-width:759px){
+    nav{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none;}
+    nav::-webkit-scrollbar{display:none;}
+    .wordmark{font-size:24px;}
+    h1{font-size:21px;}
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
-<header>
+<div class="topbar"><header>
   <p class="wordmark"><a href="index.html">補充メモ</a></p>
   <p class="tagline">日用品の値段を調べた、小さな記録の場所です。</p>
-</header>
-<nav>
+</header><nav>
   <a href="index.html">トップ</a><a href="tools.html">単価計算機</a><a href="sale.html">買い回りの計画</a>
   <a href="kitchen.html">キッチン・水まわり</a><a href="laundry.html">洗濯・掃除</a><a href="bath.html">バス・衛生</a><a href="food.html">飲み物・食品</a><a href="about.html">このサイトについて</a>
-</nav>
+</nav></div>
 <main>
 
 <p>日用品は、切れてから慌てて買うと、たいてい少し損をします。このサイトには、楽天市場で売られている日用品の値段を調べた記録を置いています。容量から単価を計算してあるので、「大きいほうが得」と思い込む前に、一度比べられます。</p>
@@ -77,12 +98,13 @@
 <p><a href="tools.html">単価計算機</a> — 値段と容量と送料を入れると、1回あたり・1mあたり・100gあたりの単価が出ます。お店で大きいパックを見たときに、その場で比べるのに使えます。</p>
 
 <h2>カテゴリ</h2>
-<ul class="plain">
-  <li><a href="kitchen.html">キッチン・水まわり</a><br><span class="cat-desc">水、食器用洗剤、ゴミ袋、キッチンペーパー</span></li>
-  <li><a href="laundry.html">洗濯・掃除</a><br><span class="cat-desc">洗濯洗剤と柔軟剤の詰め替え、掃除シート</span></li>
-  <li><a href="bath.html">バス・衛生</a><br><span class="cat-desc">シャンプーの詰め替え、トイレットペーパー、ティッシュ</span></li>
-  <li><a href="food.html">飲み物・食品ストック</a><br><span class="cat-desc">コーヒーとお茶</span></li>
-</ul>
+<div class="rail">
+  <a href="kitchen.html"><img src="img/kitchen.jpg" alt="水のボトルと詰め替え、キッチンペーパーの絵"><span class="cap">キッチン・水まわり</span><span class="sub">水、食器用洗剤、ゴミ袋、キッチンペーパー</span></a>
+  <a href="laundry.html"><img src="img/laundry.jpg" alt="洗剤の詰め替えとタオルの絵"><span class="cap">洗濯・掃除</span><span class="sub">洗濯洗剤と柔軟剤の詰め替え、掃除シート</span></a>
+  <a href="bath.html"><img src="img/bath.jpg" alt="トイレットペーパーとティッシュの絵"><span class="cap">バス・衛生</span><span class="sub">シャンプーの詰め替え、トイレットペーパー、ティッシュ</span></a>
+  <a href="food.html"><img src="img/food.jpg" alt="コーヒーとお茶の絵"><span class="cap">飲み物・食品ストック</span><span class="sub">コーヒーとお茶</span></a>
+</div>
+<p class="note">絵は横にスクロールできます。</p>
 
 </main>
 <footer>補充メモ — <a href="about.html">このサイトについて・広告について</a></footer>
