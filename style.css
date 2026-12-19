@@ -105,3 +105,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   .fade{opacity:1;transform:none;transition:none;}
   .hero-zoom img{animation:none;}
 }
+
+/* CSSだけの小さな動き：見出しの横で光がふわりと漂う */
+.wordmark{position:relative;display:inline-block;}
+.wordmark::after{
+  content:"";position:absolute;right:-26px;top:6px;width:9px;height:9px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%, #fff8e1, #e8c872 60%, rgba(232,200,114,0));
+  animation:drift 5s ease-in-out infinite alternate;pointer-events:none;
+}
+@keyframes drift{
+  from{transform:translate(0,0) scale(1);opacity:.85;}
+  50%{transform:translate(6px,-7px) scale(1.25);opacity:1;}
+  to{transform:translate(12px,2px) scale(.9);opacity:.7;}
+}
+@media (prefers-reduced-motion:reduce){ .wordmark::after{animation:none;} }
