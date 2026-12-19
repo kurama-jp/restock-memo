@@ -87,3 +87,21 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   main{padding-bottom:72px;}
   table{font-size:15px;}
 }
+
+/* 動き */
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+.rail::-webkit-scrollbar{display:none;}
+.rail a{flex:0 0 78%;scroll-snap-align:start;text-decoration:none;color:var(--ink);}
+.rail img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:10px;border:1px solid var(--hair);}
+.rail .cap{display:block;margin-top:8px;font-weight:700;font-size:16px;}
+.rail .sub{display:block;color:var(--muted);font-size:13px;line-height:1.6;}
+@media (min-width:760px){ .rail a{flex-basis:46%;} }
+.fade{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease;}
+.fade.in{opacity:1;transform:none;}
+.hero-zoom{overflow:hidden;border-radius:10px;margin:0.8em 0 1.2em;}
+.hero-zoom img{width:100%;display:block;animation:slowzoom 24s ease-in-out infinite alternate;}
+@keyframes slowzoom{from{transform:scale(1);}to{transform:scale(1.06);}}
+@media (prefers-reduced-motion:reduce){
+  .fade{opacity:1;transform:none;transition:none;}
+  .hero-zoom img{animation:none;}
+}
